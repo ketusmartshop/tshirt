@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ketu's Mart | প্রিমিয়াম টি-শার্ট কালেকশন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --dark4: #2C2C2C;
+    --white: #F5F0E8;
+    --white2: #EDE5D0;
+    --gray: #888880;
+    --text: #D4C9A8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== OFFER TIMER BAR ===== */
+  .offer-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1100;
+    background: linear-gradient(90deg, #7a1a00, #c0320a, #e84c1a, #c0320a, #7a1a00);
+    background-size: 200% 100%;
+    animation: barShift 4s linear infinite;
+    padding: 0.55rem 1rem;
+    text-align: center;
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; flex-wrap: wrap;
+  }
+  @keyframes barShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .offer-bar-text {
+    color: #fff; font-size: 0.82rem; font-weight: 600;
+    letter-spacing: 0.3px;
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .offer-bar-text .fire { font-size: 1rem; }
+  .offer-bar-label {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 4px; padding: 0.1rem 0.5rem;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+    color: #FFE082;
+  }
+  .timer-boxes { display: flex; align-items: center; gap: 4px; }
+  .timer-box {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 5px;
+    min-width: 38px; padding: 0.1rem 0.4rem;
+    text-align: center;
+  }
+  .timer-box .t-num {
+    display: block; font-size: 1rem; font-weight: 700;
+    color: #FFE082; line-height: 1.2;
+    font-family: 'Playfair Display', serif;
+  }
+  .timer-box .t-lbl {
+    display: block; font-size: 0.58rem; color: rgba(255,255,255,0.75);
+    letter-spacing: 0.5px;
+  }
+  .timer-sep { color: #FFE082; font-size: 1rem; font-weight: 700; margin: 0 1px; }
+  .offer-bar-end { color: rgba(255,255,255,0.85); font-size: 0.78rem; font-weight: 500; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed; top: var(--bar-h, 40px); left: 0; right: 0; z-index: 1000;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--gold); letter-spacing: 1px;
+    text-decoration: none;
+  }
+  .logo span { color: var(--white); }
+  nav { display: flex; gap: 2rem; }
+  nav a {
+    color: var(--text); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500; transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+  .header-cta {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 0.5rem 1.2rem;
+    border-radius: 4px; font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: background 0.3s; text-decoration: none;
+  }
+  .header-cta:hover { background: var(--gold-light); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A0A0A 0%, #0A1208 50%, #0A0A0A 100%);
+    display: flex; align-items: center;
+    padding: var(--hero-pt, 148px) 5% 60px;
+    position: relative; overflow: hidden;
+    gap: 3rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -50%; left: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -30%; right: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 600px; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    padding: 0.3rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900;
+    line-height: 1.1; margin-bottom: 1.5rem; color: var(--white);
+  }
+  .hero h1 .highlight { color: var(--gold); display: block; }
+  .hero p {
+    font-size: 1.1rem; line-height: 1.8;
+    color: var(--text); margin-bottom: 2rem; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 0.9rem 2rem; border-radius: 4px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+    border: 1.5px solid var(--gold);
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--gold); display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--gray); }
+  .hero-image {
+    flex: 1; display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .tshirt-showcase {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #0d2a10, #071208, #0a0a0a);
+    border: 2px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    box-shadow: 0 0 80px rgba(201,168,76,0.15), inset 0 0 40px rgba(0,0,0,0.5);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* ===== TRUST BAR ===== */
+  .trust-bar {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 1.2rem 5%;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--text); font-size: 0.85rem;
+  }
+  .trust-icon { color: var(--gold); font-size: 1.1rem; }
+
+  /* ===== SECTION ===== */
+  section { padding: 80px 5%; }
+  .section-tag {
+    display: inline-block; color: var(--gold);
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700;
+    color: var(--white); margin-bottom: 0.8rem;
+  }
+  .section-sub {
+    color: var(--text); font-size: 1rem; line-height: 1.7; max-width: 580px;
+  }
+  .section-header { margin-bottom: 3rem; }
+
+  /* ===== PRODUCTS ===== */
+  #products { background: var(--dark); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: var(--dark2);
+    border: 1.5px solid rgba(201,168,76,0.15);
+    border-radius: 12px; overflow: hidden;
+    cursor: pointer; transition: all 0.3s ease; position: relative;
+  }
+  .product-card:hover {
+    border-color: rgba(201,168,76,0.5); transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .product-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(201,168,76,0.3), 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .selected-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--gold); color: var(--black);
+    font-size: 0.7rem; font-weight: 700;
+    padding: 0.2rem 0.6rem; border-radius: 50px; display: none;
+  }
+  .product-card.selected .selected-badge { display: block; }
+  .product-img {
+    width: 100%; height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
+    background: linear-gradient(transparent, rgba(10,10,10,0.5));
+  }
+  .product-info { padding: 1.2rem; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem;
+  }
+  .product-price {
+    color: var(--gold); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem;
+  }
+  .product-price span { font-size: 0.85rem; color: var(--gray); font-weight: 400; }
+  .product-desc {
+    color: var(--text); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1rem;
+  }
+
+  /* Size selector */
+  .size-label { color: var(--text); font-size: 0.82rem; margin-bottom: 0.4rem; display: block; }
+  .size-options { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .size-btn {
+    background: var(--dark3); border: 1px solid rgba(201,168,76,0.25);
+    color: var(--text); padding: 0.25rem 0.65rem;
+    border-radius: 4px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+  .size-btn:hover, .size-btn.active {
+    background: var(--gold); color: var(--black); border-color: var(--gold);
+  }
+
+  .product-features { list-style: none; margin-bottom: 1rem; }
+  .product-features li {
+    color: var(--text); font-size: 0.82rem;
+    padding: 0.2rem 0; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .product-features li::before { content: '✦'; color: var(--gold); font-size: 0.6rem; }
+  .select-btn {
+    width: 100%; background: transparent;
+    border: 1.5px solid rgba(201,168,76,0.4); color: var(--gold);
+    padding: 0.7rem; border-radius: 6px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .product-card.selected .select-btn {
+    background: var(--gold); color: var(--black); border-color: var(--gold);
+  }
+  .select-btn:hover { background: rgba(201,168,76,0.15); }
+
+  /* ===== ORDER FORM ===== */
+  #order { background: var(--black); }
+  .order-container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  .order-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--white); margin-bottom: 1rem;
+  }
+  .delivery-info {
+    background: var(--dark2); border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem;
+  }
+  .delivery-info h4 { color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem; }
+  .delivery-row {
+    display: flex; justify-content: space-between;
+    padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text); font-size: 0.9rem;
+  }
+  .delivery-row:last-child { border-bottom: none; }
+  .delivery-row strong { color: var(--white); }
+  .bkash-info {
+    background: rgba(220,52,101,0.08); border: 1px solid rgba(220,52,101,0.25);
+    border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem;
+  }
+  .bkash-info h4 { color: #DC3465; margin-bottom: 0.5rem; font-size: 1rem; }
+  .bkash-num { font-size: 1.4rem; font-weight: 700; color: var(--white); letter-spacing: 1px; }
+  .bkash-info p { color: var(--text); font-size: 0.85rem; margin-top: 0.4rem; }
+  .order-form {
+    background: var(--dark2); border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 12px; padding: 2rem;
+  }
+  .selected-product-display {
+    background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; display: none;
+  }
+  .selected-product-display.show { display: block; }
+  .selected-product-display p { color: var(--text); font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .selected-product-display strong { color: var(--gold); font-size: 1.1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; color: var(--text); font-size: 0.88rem;
+    margin-bottom: 0.4rem; font-weight: 500;
+  }
+  .form-group label span { color: #e05; }
+  .form-control {
+    width: 100%; background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2); color: var(--white);
+    padding: 0.75rem 1rem; border-radius: 6px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.95rem; transition: border-color 0.3s; outline: none;
+  }
+  .form-control:focus { border-color: var(--gold); }
+  .form-control::placeholder { color: var(--gray); }
+  .radio-group { display: flex; flex-direction: column; gap: 0.6rem; }
+  .radio-option {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    background: var(--dark3); border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px; padding: 0.9rem 1rem;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .radio-option:hover { border-color: rgba(201,168,76,0.4); }
+  .radio-option.active { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+  .radio-option input { display: none; }
+  .radio-dot {
+    width: 18px; height: 18px; min-width: 18px; border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.4); margin-top: 2px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+  }
+  .radio-option.active .radio-dot { border-color: var(--gold); }
+  .radio-dot::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); display: none;
+  }
+  .radio-option.active .radio-dot::after { display: block; }
+  .radio-text { flex: 1; }
+  .radio-text strong { color: var(--white); font-size: 0.95rem; display: block; }
+  .radio-text small { color: var(--text); font-size: 0.8rem; }
+  .bkash-fields { display: none; margin-top: 1rem; }
+  .bkash-fields.show { display: block; }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: var(--black);
+    border: none; padding: 1rem; border-radius: 6px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s; margin-top: 0.5rem; letter-spacing: 0.5px;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .submit-btn:disabled { background: var(--gray); cursor: not-allowed; transform: none; }
+  .no-product-msg {
+    text-align: center; padding: 1rem; color: #e05; font-size: 0.85rem; display: none;
+  }
+
+  /* ===== REVIEWS ===== */
+  #reviews { background: var(--dark); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;
+  }
+  .review-card {
+    background: var(--dark2); border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 12px; padding: 1.5rem; transition: transform 0.3s;
+  }
+  .review-card:hover { transform: translateY(-3px); }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+  .review-text {
+    color: var(--text); font-size: 0.92rem; line-height: 1.7;
+    margin-bottom: 1.2rem; font-style: italic;
+  }
+  .reviewer {
+    display: flex; align-items: center; gap: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;
+  }
+  .reviewer-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-dark), #1a0f02);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 700; color: var(--gold);
+    border: 1.5px solid rgba(201,168,76,0.3); flex-shrink: 0;
+  }
+  .reviewer-name { color: var(--white); font-weight: 600; font-size: 0.9rem; }
+  .reviewer-loc { color: var(--gray); font-size: 0.78rem; }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--black); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--dark2); border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px; padding: 1rem 1.2rem;
+    text-decoration: none; transition: all 0.3s; color: var(--text);
+  }
+  .contact-link:hover { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.05); }
+  .contact-link-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .contact-link-icon.wa { background: rgba(37,211,102,0.15); color: #25D366; }
+  .contact-link-icon.fb { background: rgba(24,119,242,0.15); color: #1877F2; }
+  .contact-link-text strong { display: block; color: var(--white); font-size: 0.95rem; }
+  .contact-link-text span { font-size: 0.82rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark2); border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem 5%; text-align: center;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 0.5rem; }
+  footer p { color: var(--gray); font-size: 0.82rem; }
+
+  /* ===== FLOATING ===== */
+  .floating-btns {
+    position: fixed; bottom: 24px; right: 24px;
+    display: flex; flex-direction: column; gap: 10px; z-index: 999;
+  }
+  .float-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.4rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4); transition: transform 0.3s;
+    border: none; cursor: pointer;
+  }
+  .float-btn:hover { transform: scale(1.1); }
+  .float-btn.wa { background: #25D366; }
+  .float-btn.fb { background: #1877F2; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.85);
+    display: none; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: var(--dark2); border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 16px; padding: 2.5rem; max-width: 460px; width: 100%; text-align: center;
+  }
+  .modal-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .modal-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--white); margin-bottom: 0.8rem;
+  }
+  .modal-box p { color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-close {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 0.8rem 2rem; border-radius: 6px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.3s;
+  }
+  .modal-close:hover { background: var(--gold-light); }
+
+  /* ===== DIVIDER ===== */
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+    margin: 0 5%;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    header { padding: 0 4%; }
+    nav { display: none; }
+    .hero { flex-direction: column; padding-left: 5%; padding-right: 5%; gap: 2rem; }
+    .hero-image { width: 100%; }
+    .tshirt-showcase { width: 200px; height: 200px; font-size: 5.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .order-container { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .trust-bar { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- OFFER TIMER BAR -->
+<div class="offer-bar">
+  <div class="offer-bar-text">
+    <span class="fire">🔥</span>
+    <span class="offer-bar-label">বিশেষ অফার</span>
+    <span>এই দামে টি-শার্ট পাওয়ার সুযোগ শেষ হচ্ছে —</span>
+    <div class="timer-boxes">
+      <div class="timer-box"><span class="t-num" id="t-days">03</span><span class="t-lbl">দিন</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-box"><span class="t-num" id="t-hours">00</span><span class="t-lbl">ঘণ্টা</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-box"><span class="t-num" id="t-mins">00</span><span class="t-lbl">মিনিট</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-box"><span class="t-num" id="t-secs">00</span><span class="t-lbl">সেকেন্ড</span></div>
+    </div>
+    <span class="offer-bar-end">পরে মূল্য বাড়বে! এখনই অর্ডার করুন</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">Ketu's <span>Mart</span></a>
+  <nav>
+    <a href="#products">টি-শার্ট দেখুন</a>
+    <a href="#order">অর্ডার করুন</a>
+    <a href="#reviews">রিভিউ</a>
+    <a href="#contact">যোগাযোগ</a>
+  </nav>
+  <a href="#order" class="header-cta">অর্ডার করুন</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ প্রিমিয়াম কোয়ালিটি ✦</div>
+    <h1>
+      স্টাইলকে করুন
+      <span class="highlight">আরও প্রাণবন্ত</span>
+    </h1>
+    <p>Ketu's Mart-এর এক্সক্লুসিভ টি-শার্ট কালেকশন থেকে আপনার পছন্দের ডিজাইনটি বেছে নিন। প্রিমিয়াম কটন, দীর্ঘস্থায়ী রঙ এবং আরামদায়ক ফিট।</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">টি-শার্ট দেখুন →</a>
+      <a href="#order" class="btn-outline">অর্ডার করুন</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">৮০০+</span><span class="stat-label">সন্তুষ্ট গ্রাহক</span></div>
+      <div class="stat-item"><span class="stat-num">১০০%</span><span class="stat-label">কটন ফেব্রিক</span></div>
+      <div class="stat-item"><span class="stat-num">৪.৮★</span><span class="stat-label">গড় রেটিং</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="tshirt-showcase">👕</div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🧵</span> ১০০% প্রিমিয়াম কটন</div>
+  <div class="trust-item"><span class="trust-icon">🚚</span> দ্রুত হোম ডেলিভারি</div>
+  <div class="trust-item"><span class="trust-icon">↩️</span> সহজ রিটার্ন পলিসি</div>
+  <div class="trust-item"><span class="trust-icon">🔒</span> নিরাপদ পেমেন্ট</div>
+  <div class="trust-item"><span class="trust-icon">🎨</span> এক্সক্লুসিভ ডিজাইন</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <span class="section-tag">✦ আমাদের কালেকশন</span>
+    <h2 class="section-title">প্রিমিয়াম টি-শার্ট সিলেক্ট করুন</h2>
+    <p class="section-sub">আপনার পছন্দের ডিজাইন ও সাইজ সিলেক্ট করুন এবং নিচের ফর্মে অর্ডার দিন।</p>
+  </div>
+  <div class="products-grid">
+
+    <!-- T-Shirt 1 -->
+    <div class="product-card" id="card-1" onclick="selectProduct(this, 'Classic Black Graphic Tee', '৳৫৯০')">
+      <span class="selected-badge">✓ সিলেক্টেড</span>
+      <div class="product-img" style="background: radial-gradient(circle at 40% 40%, #111, #000);">👕</div>
+      <div class="product-info">
+        <p class="product-name">Classic Black Graphic Tee</p>
+        <p class="product-price">৳৫৯০ <span>/ টি</span></p>
+        <p class="product-desc">মিনিমালিস্ট ডিজাইনের এই ব্ল্যাক গ্রাফিক টি-শার্টটি যেকোনো অনুষ্ঠানে স্টাইলিশ লুক দেবে। সফট কটন ফেব্রিকে তৈরি।</p>
+        <span class="size-label">সাইজ সিলেক্ট করুন:</span>
+        <div class="size-options" onclick="event.stopPropagation()">
+          <button class="size-btn" onclick="pickSize(this,'card-1')">S</button>
+          <button class="size-btn" onclick="pickSize(this,'card-1')">M</button>
+          <button class="size-btn" onclick="pickSize(this,'card-1')">L</button>
+          <button class="size-btn" onclick="pickSize(this,'card-1')">XL</button>
+          <button class="size-btn" onclick="pickSize(this,'card-1')">XXL</button>
+        </div>
+        <ul class="product-features">
+          <li>১০০% কম্বড কটন</li>
+          <li>রঙ নষ্ট হয় না — ওয়াশ ফাস্ট</li>
+          <li>রাউন্ড নেক ও শর্ট স্লিভ</li>
+          <li>হালকা ও আরামদায়ক</li>
+        </ul>
+        <button class="select-btn">এই টি-শার্টটি সিলেক্ট করুন</button>
+      </div>
+    </div>
+
+    <!-- T-Shirt 2 -->
+    <div class="product-card" id="card-2" onclick="selectProduct(this, 'Urban White Polo Tee', '৳৬৯০')">
+      <span class="selected-badge">✓ সিলেক্টেড</span>
+      <div class="product-img" style="background: radial-gradient(circle at 40% 40%, #2a2a2a, #141414);">👕</div>
+      <div class="product-info">
+        <p class="product-name">Urban White Polo Tee</p>
+        <p class="product-price">৳৬৯০ <span>/ টি</span></p>
+        <p class="product-desc">ক্লাসিক পোলো স্টাইলে তৈরি এই হোয়াইট টি-শার্টটি অফিস, আড্ডা বা যেকোনো স্মার্ট ক্যাজুয়াল লুকের জন্য পারফেক্ট।</p>
+        <span class="size-label">সাইজ সিলেক্ট করুন:</span>
+        <div class="size-options" onclick="event.stopPropagation()">
+          <button class="size-btn" onclick="pickSize(this,'card-2')">S</button>
+          <button class="size-btn" onclick="pickSize(this,'card-2')">M</button>
+          <button class="size-btn" onclick="pickSize(this,'card-2')">L</button>
+          <button class="size-btn" onclick="pickSize(this,'card-2')">XL</button>
+          <button class="size-btn" onclick="pickSize(this,'card-2')">XXL</button>
+        </div>
+        <ul class="product-features">
+          <li>পিকে কটন ফেব্রিক</li>
+          <li>থ্রি-বাটন পোলো কলার</li>
+          <li>স্লিম ফিট কাটিং</li>
+          <li>মেশিন ওয়াশেবল</li>
+        </ul>
+        <button class="select-btn">এই টি-শার্টটি সিলেক্ট করুন</button>
+      </div>
+    </div>
+
+    <!-- T-Shirt 3 -->
+    <div class="product-card" id="card-3" onclick="selectProduct(this, 'Printed Oversized Tee', '৳৭৫০')">
+      <span class="selected-badge">✓ সিলেক্টেড</span>
+      <div class="product-img" style="background: radial-gradient(circle at 40% 40%, #1a0a2a, #0d0515);">👕</div>
+      <div class="product-info">
+        <p class="product-name">Printed Oversized Tee</p>
+        <p class="product-price">৳৭৫০ <span>/ টি</span></p>
+        <p class="product-desc">ট্রেন্ডি ওভারসাইজড ফিটে এক্সক্লুসিভ প্রিন্ট সহ এই টি-শার্টটি তরুণ প্রজন্মের প্রথম পছন্দ। স্ট্রিটওয়্যার ভাইব।</p>
+        <span class="size-label">সাইজ সিলেক্ট করুন:</span>
+        <div class="size-options" onclick="event.stopPropagation()">
+          <button class="size-btn" onclick="pickSize(this,'card-3')">S</button>
+          <button class="size-btn" onclick="pickSize(this,'card-3')">M</button>
+          <button class="size-btn" onclick="pickSize(this,'card-3')">L</button>
+          <button class="size-btn" onclick="pickSize(this,'card-3')">XL</button>
+          <button class="size-btn" onclick="pickSize(this,'card-3')">XXL</button>
+        </div>
+        <ul class="product-features">
+          <li>ড্রপ-শোল্ডার ওভারসাইজড কাট</li>
+          <li>DTG হাই-কোয়ালিটি প্রিন্ট</li>
+          <li>সফট ফ্লিস ইনার লাইনিং</li>
+          <li>ইউনিসেক্স ডিজাইন</li>
+        </ul>
+        <button class="select-btn">এই টি-শার্টটি সিলেক্ট করুন</button>
+      </div>
+    </div>
+
+    <!-- T-Shirt 4 -->
+    <div class="product-card" id="card-4" onclick="selectProduct(this, 'Premium Striped Cotton Tee', '৳৬৫০')">
+      <span class="selected-badge">✓ সিলেক্টেড</span>
+      <div class="product-img" style="background: radial-gradient(circle at 40% 40%, #0a1a10, #050d08);">👕</div>
+      <div class="product-info">
+        <p class="product-name">Premium Striped Cotton Tee</p>
+        <p class="product-price">৳৬৫০ <span>/ টি</span></p>
+        <p class="product-desc">ক্লাসিক স্ট্রাইপ প্যাটার্নে তৈরি এই টি-শার্টটি গরমের দিনে সবচেয়ে আরামদায়ক। হালকা ও ব্রিদেবল ফেব্রিক।</p>
+        <span class="size-label">সাইজ সিলেক্ট করুন:</span>
+        <div class="size-options" onclick="event.stopPropagation()">
+          <button class="size-btn" onclick="pickSize(this,'card-4')">S</button>
+          <button class="size-btn" onclick="pickSize(this,'card-4')">M</button>
+          <button class="size-btn" onclick="pickSize(this,'card-4')">L</button>
+          <button class="size-btn" onclick="pickSize(this,'card-4')">XL</button>
+          <button class="size-btn" onclick="pickSize(this,'card-4')">XXL</button>
+        </div>
+        <ul class="product-features">
+          <li>লাইটওয়েট ব্রিদেবল কটন</li>
+          <li>ক্লাসিক স্ট্রাইপ প্যাটার্ন</li>
+          <li>রেগুলার ফিট কাটিং</li>
+          <li>কালার ফাস্ট গ্যারান্টি</li>
+        </ul>
+        <button class="select-btn">এই টি-শার্টটি সিলেক্ট করুন</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="section-header">
+    <span class="section-tag">✦ অর্ডার</span>
+    <h2 class="section-title">এখনই অর্ডার করুন</h2>
+    <p class="section-sub">উপরে থেকে টি-শার্ট ও সাইজ সিলেক্ট করে নিচের ফর্মটি পূরণ করুন।</p>
+  </div>
+  <div class="order-container">
+
+    <div class="order-info">
+      <h3>📦 ডেলিভারি তথ্য</h3>
+      <div class="delivery-info">
+        <h4>🚚 ডেলিভারি চার্জ</h4>
+        <div class="delivery-row"><span>ঢাকার ভেতরে</span><strong>৳৮০</strong></div>
+        <div class="delivery-row"><span>ঢাকার বাইরে</span><strong>৳১৩০</strong></div>
+      </div>
+      <div class="bkash-info">
+        <h4>💳 বিকাশ পেমেন্ট নম্বর</h4>
+        <div class="bkash-num">01858182562</div>
+        <p>Send Money করে নম্বরটি সংরক্ষণ করুন</p>
+      </div>
+      <div class="delivery-info">
+        <h4>📋 পেমেন্ট অপশন</h4>
+        <div class="delivery-row"><span>💵 ক্যাশ অন ডেলিভারি</span><strong>পণ্য পেয়ে পেমেন্ট</strong></div>
+        <div class="delivery-row"><span>✅ সম্পূর্ণ পেমেন্ট</span><strong>বিকাশে সম্পূর্ণ টাকা</strong></div>
+        <div class="delivery-row"><span>🚚 ডেলিভারি চার্জ</span><strong>শুধু চার্জ বিকাশে</strong></div>
+      </div>
+    </div>
+
+    <div class="order-form">
+      <div class="selected-product-display" id="selectedProductDisplay">
+        <p>আপনার সিলেক্টেড টি-শার্ট:</p>
+        <strong id="selectedProductName">—</strong><br>
+        <span id="selectedProductSize" style="color: var(--gold); font-size:0.9rem;"></span>
+        <span id="selectedProductPrice" style="color: var(--text); font-size: 0.9rem;"></span>
+      </div>
+
+      <div class="form-group">
+        <label>আপনার পূর্ণ নাম <span>*</span></label>
+        <input type="text" class="form-control" id="custName" placeholder="আপনার নাম লিখুন">
+      </div>
+      <div class="form-group">
+        <label>ফোন নম্বর <span>*</span></label>
+        <input type="tel" class="form-control" id="custPhone" placeholder="01XXXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>সম্পূর্ণ ঠিকানা <span>*</span></label>
+        <textarea class="form-control" id="custAddress" rows="2" placeholder="বাড়ি নং, রাস্তা, এলাকার নাম"></textarea>
+      </div>
+      <div class="form-group">
+        <label>জেলা <span>*</span></label>
+        <input type="text" class="form-control" id="custDistrict" placeholder="আপনার জেলার নাম">
+      </div>
+
+      <div class="form-group">
+        <label>পেমেন্ট পদ্ধতি <span>*</span></label>
+        <div class="radio-group">
+          <label class="radio-option" onclick="selectPayment(this,'cash')">
+            <input type="radio" name="payment">
+            <div class="radio-dot"></div>
+            <div class="radio-text">
+              <strong>💵 ক্যাশ অন ডেলিভারি</strong>
+              <small>পণ্য পাওয়ার পরে পেমেন্ট করুন</small>
+            </div>
+          </label>
+          <label class="radio-option" onclick="selectPayment(this,'full')">
+            <input type="radio" name="payment">
+            <div class="radio-dot"></div>
+            <div class="radio-text">
+              <strong>✅ সম্পূর্ণ টাকা পরিশোধ করুন</strong>
+              <small>বিকাশে সম্পূর্ণ মূল্য পেমেন্ট করুন</small>
+            </div>
+          </label>
+          <label class="radio-option" onclick="selectPayment(this,'delivery')">
+            <input type="radio" name="payment">
+            <div class="radio-dot"></div>
+            <div class="radio-text">
+              <strong>🚚 ডেলিভারি চার্জ পরিশোধ করুন</strong>
+              <small>শুধু ডেলিভারি চার্জ বিকাশে পাঠান (ঢাকা: ৳৮০ / বাইরে: ৳১৩০)</small>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="bkash-fields" id="bkashFields">
+        <div class="form-group">
+          <label>আপনি যে নম্বর থেকে বিকাশে টাকা পাঠিয়েছেন সেই নম্বরটি লিখুন <span>*</span></label>
+          <input type="tel" class="form-control" id="bkashSender" placeholder="01XXXXXXXXX">
+        </div>
+      </div>
+
+      <p class="no-product-msg" id="noProductMsg">⚠️ অনুগ্রহ করে উপরে থেকে একটি টি-শার্ট সিলেক্ট করুন</p>
+
+      <button class="submit-btn" onclick="submitOrder()" id="submitBtn">
+        ✅ অর্ডার নিশ্চিত করুন
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header">
+    <span class="section-tag">✦ গ্রাহক রিভিউ</span>
+    <h2 class="section-title">আমাদের সন্তুষ্ট গ্রাহকরা</h2>
+    <p class="section-sub">শত শত গ্রাহক আমাদের টি-শার্ট পরে সন্তুষ্ট।</p>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Classic Black Graphic Tee কিনেছিলাম, কাপড়ের মান অসাধারণ! কয়েকবার ধোয়ার পরেও রঙ একদম ঠিক আছে। দাম অনুযায়ী মান অনেক ভালো।"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">তা</div>
+        <div>
+          <div class="reviewer-name">তানভীর আহমেদ</div>
+          <div class="reviewer-loc">ঢাকা, ধানমন্ডি</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Printed Oversized Tee একদম ট্রেন্ডি! বন্ধুরা সবাই জিজ্ঞেস করে কোথায় পেলাম। ডেলিভারিও খুব দ্রুত এসেছে, মাত্র ২ দিনে।"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">সু</div>
+        <div>
+          <div class="reviewer-name">সুমাইয়া ইসলাম</div>
+          <div class="reviewer-loc">চট্টগ্রাম, নাসিরাবাদ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Urban White Polo Tee অফিসে পরি। দেখতে খুব স্মার্ট লাগে। কটনের মান প্রথম শ্রেণির। Ketu's Mart থেকে আরো কিনব।"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">রি</div>
+        <div>
+          <div class="reviewer-name">রিফাত হোসেন</div>
+          <div class="reviewer-loc">সিলেট</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Premium Striped Tee গরমে পরার জন্য সেরা! হালকা ও আরামদায়ক। প্যাকেজিংও সুন্দর ছিল। পরেরবার আরো কয়েকটা নেব।"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">মা</div>
+        <div>
+          <div class="reviewer-name">মারিয়াম বেগম</div>
+          <div class="reviewer-loc">রাজশাহী</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <span class="section-tag">✦ যোগাযোগ</span>
+      <h2 class="section-title">আমাদের সাথে<br>যোগাযোগ করুন</h2>
+      <p class="section-sub">যেকোনো প্রশ্ন বা সমস্যার জন্য আমাদের সাথে সরাসরি যোগাযোগ করুন। আমরা সবসময় আপনার পাশে আছি।</p>
+    </div>
+    <div class="contact-links">
+      <a href="https://wa.me/8801950137472" target="_blank" class="contact-link">
+        <div class="contact-link-icon wa">📱</div>
+        <div class="contact-link-text">
+          <strong>WhatsApp-এ মেসেজ করুন</strong>
+          <span>01950137472</span>
+        </div>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61552297742624" target="_blank" class="contact-link">
+        <div class="contact-link-icon fb">📘</div>
+        <div class="contact-link-text">
+          <strong>Facebook পেজ ভিজিট করুন</strong>
+          <span>Ketu's Mart Official Page</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ketu's Mart</div>
+  <p>প্রিমিয়াম টি-শার্টের সেরা গন্তব্য — বাংলাদেশ জুড়ে ডেলিভারি</p>
+  <p style="margin-top: 0.5rem;">© ২০২৫ Ketu's Mart | সর্বস্বত্ব সংরক্ষিত</p>
+  <div style="margin-top:1.8rem;">
+    <span id="adminTrigger" onclick="openAdminGate()" style="cursor:pointer;opacity:0.15;font-size:0.65rem;color:#666;user-select:none;letter-spacing:1px;padding:0.3rem 0.6rem;">🔒 Admin</span>
+  </div>
+</footer>
+
+<!-- ADMIN GATE MODAL -->
+<div id="adminGate" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.93);align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:#1a1a1a;border:1px solid rgba(201,168,76,0.3);border-radius:14px;padding:2rem;max-width:360px;width:100%;position:relative;">
+    <button onclick="closeAdminGate()" style="position:absolute;top:12px;right:14px;background:none;border:none;color:#666;font-size:1.2rem;cursor:pointer;">✕</button>
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div style="font-size:2.2rem;margin-bottom:0.4rem;">🔐</div>
+      <h3 style="font-family:'Playfair Display',serif;color:#C9A84C;font-size:1.15rem;">Restricted Access</h3>
+    </div>
+    <label style="color:#aaa;font-size:0.8rem;display:block;margin-bottom:0.35rem;">Gmail Address</label>
+    <input id="gateEmail" type="email" placeholder="your@gmail.com" style="width:100%;background:#111;border:1px solid rgba(201,168,76,0.2);color:#fff;padding:0.7rem 1rem;border-radius:6px;font-size:0.9rem;outline:none;margin-bottom:0.9rem;font-family:'Hind Siliguri',sans-serif;box-sizing:border-box;">
+    <label style="color:#aaa;font-size:0.8rem;display:block;margin-bottom:0.35rem;">Password</label>
+    <input id="gatePass" type="password" placeholder="••••••" style="width:100%;background:#111;border:1px solid rgba(201,168,76,0.2);color:#fff;padding:0.7rem 1rem;border-radius:6px;font-size:0.9rem;outline:none;margin-bottom:1rem;font-family:'Hind Siliguri',sans-serif;box-sizing:border-box;">
+    <div id="gateErr" style="color:#e05;font-size:0.78rem;margin-bottom:0.8rem;display:none;">❌ তথ্য সঠিক নয়। প্রবেশাধিকার নেই।</div>
+    <button onclick="verifyAdmin()" style="width:100%;background:#C9A84C;color:#000;border:none;padding:0.8rem;border-radius:6px;font-weight:700;font-size:1rem;cursor:pointer;font-family:'Hind Siliguri',sans-serif;">প্রবেশ করুন</button>
+  </div>
+</div>
+
+<!-- ADMIN FULL PANEL -->
+<div id="adminPanel" style="display:none;position:fixed;inset:0;z-index:9100;background:#0a0a0a;overflow-y:auto;">
+  <div style="background:#111;border-bottom:1px solid rgba(201,168,76,0.2);padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;">
+    <div style="font-family:'Playfair Display',serif;color:#C9A84C;font-size:1.15rem;font-weight:700;">🛍️ Ketu's Mart — Admin</div>
+    <div style="display:flex;gap:0.8rem;align-items:center;">
+      <span id="adminEmailBadge" style="color:#666;font-size:0.75rem;"></span>
+      <button onclick="adminLogout()" style="background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);color:#C9A84C;padding:0.35rem 0.9rem;border-radius:5px;cursor:pointer;font-size:0.8rem;font-family:'Hind Siliguri',sans-serif;">লগআউট</button>
+    </div>
+  </div>
+  <div id="adminStats" style="display:flex;gap:1rem;padding:1.4rem 2rem;flex-wrap:wrap;"></div>
+  <div style="padding:0 2rem;display:flex;gap:0.4rem;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:1.5rem;">
+    <button id="tab-total"  onclick="switchTab('total')"  style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);border-bottom:none;color:#C9A84C;padding:0.5rem 1.1rem;border-radius:6px 6px 0 0;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-size:0.88rem;font-weight:600;">📦 মোট অর্ডার</button>
+    <button id="tab-new"    onclick="switchTab('new')"    style="background:transparent;border:1px solid rgba(255,255,255,0.08);border-bottom:none;color:#666;padding:0.5rem 1.1rem;border-radius:6px 6px 0 0;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-size:0.88rem;">🔔 নতুন অর্ডার</button>
+    <button id="tab-report" onclick="switchTab('report')" style="background:transparent;border:1px solid rgba(255,255,255,0.08);border-bottom:none;color:#666;padding:0.5rem 1.1rem;border-radius:6px 6px 0 0;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-size:0.88rem;">📊 রিপোর্ট</button>
+  </div>
+  <div id="tabTotal"  style="padding:0 2rem 3rem;"></div>
+  <div id="tabNew"    style="display:none;padding:0 2rem 3rem;"></div>
+  <div id="tabReport" style="display:none;padding:0 2rem 3rem;">
+    <div style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;margin-bottom:1.5rem;background:#1a1a1a;padding:1.2rem;border-radius:10px;border:1px solid rgba(201,168,76,0.12);">
+      <div><label style="color:#aaa;font-size:0.78rem;display:block;margin-bottom:0.3rem;">শুরুর তারিখ</label>
+      <input type="date" id="reportFrom" style="background:#111;border:1px solid rgba(201,168,76,0.2);color:#fff;padding:0.5rem 0.8rem;border-radius:6px;font-size:0.88rem;outline:none;color-scheme:dark;"></div>
+      <div><label style="color:#aaa;font-size:0.78rem;display:block;margin-bottom:0.3rem;">শেষ তারিখ</label>
+      <input type="date" id="reportTo" style="background:#111;border:1px solid rgba(201,168,76,0.2);color:#fff;padding:0.5rem 0.8rem;border-radius:6px;font-size:0.88rem;outline:none;color-scheme:dark;"></div>
+      <button onclick="generateReport()" style="background:#C9A84C;color:#000;border:none;padding:0.55rem 1.2rem;border-radius:6px;font-weight:700;cursor:pointer;font-family:'Hind Siliguri',sans-serif;font-size:0.9rem;">রিপোর্ট দেখুন</button>
+    </div>
+    <div id="reportContainer"></div>
+  </div>
+</div>
+
+<style>
+.order-card{background:#1a1a1a;border:1px solid rgba(201,168,76,0.1);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.75rem;}
+.order-card.unread{border-color:rgba(201,168,76,0.45);}
+.order-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.35rem 1.5rem;margin-bottom:0.75rem;}
+.of{font-size:0.8rem;color:#666;}
+.of span{color:#ccc;font-weight:500;}
+.oactions{display:flex;gap:0.5rem;}
+.btn-seen{background:rgba(40,180,80,0.12);border:1px solid rgba(40,180,80,0.3);color:#4caf7d;padding:0.28rem 0.8rem;border-radius:5px;cursor:pointer;font-size:0.78rem;font-family:'Hind Siliguri',sans-serif;}
+.btn-del{background:rgba(220,50,50,0.1);border:1px solid rgba(220,50,50,0.25);color:#e05555;padding:0.28rem 0.8rem;border-radius:5px;cursor:pointer;font-size:0.78rem;font-family:'Hind Siliguri',sans-serif;}
+.nbadge{display:inline-block;background:#e84c1a;color:#fff;font-size:0.62rem;font-weight:700;padding:0.08rem 0.4rem;border-radius:3px;margin-left:0.3rem;vertical-align:middle;}
+.stat-c{background:#1a1a1a;border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:0.9rem 1.3rem;min-width:130px;}
+.stat-c .sn{font-size:1.7rem;font-weight:700;color:#C9A84C;font-family:'Playfair Display',serif;}
+.stat-c .sl{font-size:0.75rem;color:#666;margin-top:0.15rem;}
+.empty-state{color:#444;text-align:center;padding:3rem;font-size:0.9rem;}
+</style>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-btns">
+  <a href="https://wa.me/8801950137472" target="_blank" class="float-btn wa" title="WhatsApp">📱</a>
+  <a href="https://www.facebook.com/profile.php?id=61552297742624" target="_blank" class="float-btn fb" title="Facebook">📘</a>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h2>অর্ডার সফল হয়েছে!</h2>
+    <p id="successMsg">আপনার অর্ডার সফলভাবে গ্রহণ করা হয়েছে।</p>
+    <button class="modal-close" onclick="closeModal()">ধন্যবাদ</button>
+  </div>
+</div>
+
+<script>
+  // ===== FIX LAYOUT OFFSET =====
+  function fixOffsets() {
+    const bar = document.querySelector('.offer-bar');
+    if (!bar) return;
+    const barH = bar.getBoundingClientRect().height;
+    document.documentElement.style.setProperty('--bar-h', barH + 'px');
+    document.documentElement.style.setProperty('--hero-pt', (barH + 70 + 30) + 'px');
+  }
+  fixOffsets();
+  window.addEventListener('resize', fixOffsets);
+
+  // ===== OFFER TIMER =====
+  function getTimerEnd() {
+    const key = 'ketuTShirtTimerEnd';
+    const resetKey = 'ketuTShirtTimerReset';
+    const now = Date.now();
+    const THREE_DAYS = 3 * 24 * 60 * 60 * 1000;
+    const ONE_DAY   = 24 * 60 * 60 * 1000;
+    let end   = parseInt(localStorage.getItem(key)   || '0');
+    let reset = parseInt(localStorage.getItem(resetKey) || '0');
+    if (!end || now > end) {
+      end = now + THREE_DAYS; reset = now + ONE_DAY;
+      localStorage.setItem(key, end); localStorage.setItem(resetKey, reset);
+    }
+    if (now > reset) {
+      end = now + THREE_DAYS; reset = now + ONE_DAY;
+      localStorage.setItem(key, end); localStorage.setItem(resetKey, reset);
+    }
+    return end;
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tickTimer() {
+    const diff = Math.max(0, getTimerEnd() - Date.now());
+    document.getElementById('t-days').textContent  = pad(Math.floor(diff / 86400000));
+    document.getElementById('t-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    document.getElementById('t-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+    document.getElementById('t-secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
+  }
+  tickTimer(); setInterval(tickTimer, 1000);
+
+  // ===== EMAILJS =====
+  emailjs.init('nJeNfJEo6_6JzsFOq');
+
+  let selectedProduct = null;
+  let selectedSize = {};
+  let selectedPayment = null;
+
+  // Size picker — per card
+  function pickSize(btn, cardId) {
+    const card = document.getElementById(cardId);
+    card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSize[cardId] = btn.textContent;
+    // update display if this card is selected
+    if (selectedProduct && selectedProduct.cardId === cardId) {
+      document.getElementById('selectedProductSize').textContent = 'সাইজ: ' + btn.textContent + ' | ';
+    }
+  }
+
+  function selectProduct(card, name, price) {
+    document.querySelectorAll('.product-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedProduct = { name, price, cardId: card.id };
+    document.getElementById('selectedProductName').textContent = name;
+    document.getElementById('selectedProductPrice').textContent = ' — ' + price;
+    const sz = selectedSize[card.id];
+    document.getElementById('selectedProductSize').textContent = sz ? 'সাইজ: ' + sz + ' | ' : '';
+    document.getElementById('selectedProductDisplay').classList.add('show');
+    document.getElementById('noProductMsg').style.display = 'none';
+    setTimeout(() => {
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
+  }
+
+  function selectPayment(el, type) {
+    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    selectedPayment = type;
+    const bf = document.getElementById('bkashFields');
+    (type === 'full' || type === 'delivery') ? bf.classList.add('show') : bf.classList.remove('show');
+  }
+
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwUyMxS7H-ME3nL38GSWeO2DXeC7ujmnIA1PBo8XUtv92lQJ06B8NRIo_yEzfBXx7oAyg/exec';
+
+  function submitOrder() {
+    const name     = document.getElementById('custName').value.trim();
+    const phone    = document.getElementById('custPhone').value.trim();
+    const address  = document.getElementById('custAddress').value.trim();
+    const district = document.getElementById('custDistrict').value.trim();
+
+    if (!selectedProduct) {
+      document.getElementById('noProductMsg').style.display = 'block';
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    const size = selectedSize[selectedProduct.cardId];
+    if (!size) { alert('অনুগ্রহ করে টি-শার্টের সাইজ সিলেক্ট করুন।'); return; }
+    if (!name || !phone || !address || !district) {
+      alert('অনুগ্রহ করে সকল তথ্য পূরণ করুন।'); return;
+    }
+    if (!selectedPayment) { alert('অনুগ্রহ করে পেমেন্ট পদ্ধতি সিলেক্ট করুন।'); return; }
+
+    let bkashSender = '';
+    if (selectedPayment === 'full' || selectedPayment === 'delivery') {
+      bkashSender = document.getElementById('bkashSender').value.trim();
+      if (!bkashSender) {
+        alert('অনুগ্রহ করে যে নম্বর থেকে বিকাশে টাকা পাঠিয়েছেন সেই নম্বরটি দিন।'); return;
+      }
+    }
+
+    const paymentLabels = {
+      cash: 'ক্যাশ অন ডেলিভারি',
+      full: 'সম্পূর্ণ টাকা পরিশোধ (বিকাশ)',
+      delivery: 'ডেলিভারি চার্জ পরিশোধ (বিকাশ)'
+    };
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = 'অর্ডার পাঠানো হচ্ছে...';
+
+    const sheetData = {
+      product:        selectedProduct.name + ' (' + selectedProduct.price + ')',
+      customer_name:  name,
+      phone:          phone,
+      address:        address,
+      district:       district,
+      payment_method: paymentLabels[selectedPayment],
+      bkash_number:   bkashSender || 'প্রযোজ্য নয়',
+      size:           size
+    };
+
+    const emailParams = {
+      product_name:      selectedProduct.name + ' (সাইজ: ' + size + ')',
+      product_price:     selectedProduct.price,
+      customer_name:     name,
+      customer_phone:    phone,
+      customer_address:  address,
+      customer_district: district,
+      payment_method:    paymentLabels[selectedPayment],
+      bkash_sender:      bkashSender || 'প্রযোজ্য নয়',
+      order_date:        new Date().toLocaleString('bn-BD')
+    };
+
+    const sheetPromise = fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sheetData)
+    });
+
+    const emailPromise = emailjs.send('service_mhhh89u', 'template_oiuo2lt', emailParams);
+
+    Promise.allSettled([sheetPromise, emailPromise]).then(() => {
+      btn.disabled = false; btn.textContent = '✅ অর্ডার নিশ্চিত করুন';
+      document.getElementById('successMsg').textContent =
+        `"${selectedProduct.name}" (সাইজ: ${size}) এর জন্য আপনার অর্ডার সফলভাবে গ্রহণ করা হয়েছে! আমরা শীঘ্রই যোগাযোগ করব।`;
+      document.getElementById('successModal').classList.add('show');
+      resetForm();
+    });
+  }
+
+  function resetForm() {
+    selectedProduct = null; selectedSize = {}; selectedPayment = null;
+    document.querySelectorAll('.product-card').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('selectedProductDisplay').classList.remove('show');
+    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('active'));
+    document.getElementById('bkashFields').classList.remove('show');
+    ['custName','custPhone','custAddress','custDistrict','bkashSender'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('show');
+  }
+
+  // ===== ADMIN SYSTEM =====
+  const _ac = [116,97,110,118,105,114,104,97,115,97,110,50,53,50,48,48,56,64,103,109,97,105,108,46,99,111,109];
+  const _ap = [49,52,50,53];
+  const _decode = arr => arr.map(c=>String.fromCharCode(c)).join('');
+
+  let _adminAuthed = false;
+  let _orders = JSON.parse(localStorage.getItem('km_orders_tshirt') || '[]');
+  let _seen   = JSON.parse(localStorage.getItem('km_seen_tshirt')   || '[]');
+
+  function _saveOrder(order) {
+    _orders.push(order);
+    localStorage.setItem('km_orders_tshirt', JSON.stringify(_orders));
+  }
+
+  function openAdminGate() {
+    const g = document.getElementById('adminGate');
+    g.style.display = 'flex';
+    setTimeout(()=>{ try{document.getElementById('gateEmail').focus();}catch(e){} },100);
+  }
+  function closeAdminGate() {
+    document.getElementById('adminGate').style.display = 'none';
+    document.getElementById('gateErr').style.display = 'none';
+    document.getElementById('gateEmail').value = '';
+    document.getElementById('gatePass').value  = '';
+  }
+  function verifyAdmin() {
+    const em = document.getElementById('gateEmail').value.trim().toLowerCase();
+    const pw = document.getElementById('gatePass').value.trim();
+    if(em === _decode(_ac) && pw === _decode(_ap)) {
+      _adminAuthed = true;
+      closeAdminGate();
+      openAdminPanel();
+    } else {
+      document.getElementById('gateErr').style.display = 'block';
+    }
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Enter' && document.getElementById('adminGate').style.display==='flex') verifyAdmin();
+  });
+
+  function openAdminPanel() {
+    if(!_adminAuthed) return;
+    _orders = JSON.parse(localStorage.getItem('km_orders_tshirt') || '[]');
+    _seen   = JSON.parse(localStorage.getItem('km_seen_tshirt')   || '[]');
+    document.getElementById('adminPanel').style.display = 'block';
+    document.getElementById('adminEmailBadge').textContent = _decode(_ac);
+    renderStats(); renderTab('total');
+  }
+  function adminLogout() {
+    _adminAuthed = false;
+    document.getElementById('adminPanel').style.display = 'none';
+  }
+
+  function renderStats() {
+    const total = _orders.length;
+    const newC  = _orders.filter(o => !_seen.includes(o.id)).length;
+    document.getElementById('adminStats').innerHTML = `
+      <div class="stat-c"><div class="sn">${total}</div><div class="sl">মোট অর্ডার</div></div>
+      <div class="stat-c"><div class="sn" style="color:#e84c1a;">${newC}</div><div class="sl">নতুন অর্ডার</div></div>
+      <div class="stat-c"><div class="sn" style="color:#4caf7d;">${total-newC}</div><div class="sl">দেখা হয়েছে</div></div>
+    `;
+    const nb = newC > 0 ? `<span class="nbadge">${newC}</span>` : '';
+    document.getElementById('tab-new').innerHTML = '🔔 নতুন অর্ডার' + nb;
+  }
+
+  function switchTab(tab) {
+    ['total','new','report'].forEach(t => {
+      document.getElementById('tab-'+t).style.background   = 'transparent';
+      document.getElementById('tab-'+t).style.color        = '#666';
+      document.getElementById('tab-'+t).style.borderColor  = 'rgba(255,255,255,0.08)';
+    });
+    document.getElementById('tabTotal').style.display  = 'none';
+    document.getElementById('tabNew').style.display    = 'none';
+    document.getElementById('tabReport').style.display = 'none';
+    const btn = document.getElementById('tab-'+tab);
+    btn.style.background  = 'rgba(201,168,76,0.15)';
+    btn.style.color       = '#C9A84C';
+    btn.style.borderColor = 'rgba(201,168,76,0.4)';
+    document.getElementById('tab'+tab.charAt(0).toUpperCase()+tab.slice(1)).style.display = 'block';
+    renderTab(tab);
+  }
+
+  function renderTab(tab) {
+    if(tab==='total')  renderOrders('tabTotal',  _orders);
+    if(tab==='new')    renderOrders('tabNew',    _orders.filter(o=>!_seen.includes(o.id)));
+  }
+
+  function renderOrders(containerId, list) {
+    const el = document.getElementById(containerId);
+    if(!list.length){ el.innerHTML='<div class="empty-state">কোনো অর্ডার নেই।</div>'; return; }
+    el.innerHTML = [...list].reverse().map(o => {
+      const isNew = !_seen.includes(o.id);
+      return `<div class="order-card ${isNew?'unread':''}" id="oc-${o.id}">
+        <div class="order-grid">
+          <div class="of">পণ্যের নাম: <span>${o.product||'—'}</span></div>
+          <div class="of">কাস্টমারের নাম: <span>${o.customer_name||'—'}</span></div>
+          <div class="of">মোবাইল: <span>${o.phone||'—'}</span></div>
+          <div class="of">ঠিকানা: <span>${o.address||'—'}</span></div>
+          <div class="of">জেলা: <span>${o.district||'—'}</span></div>
+          <div class="of">পেমেন্ট: <span>${o.payment_method||'—'}</span></div>
+          <div class="of">বিকাশ নম্বর: <span>${o.bkash_number||'—'}</span></div>
+          <div class="of">আকার: <span>${o.size||'—'}</span></div>
+          <div class="of">তারিখ: <span>${o.date||'—'}</span></div>
+        </div>
+        <div class="oactions">
+          ${isNew?`<button class="btn-seen" onclick="markSeen('${o.id}')">✓ দেখা হয়েছে</button>`:'<span style="color:#4caf7d;font-size:0.78rem;">✓ দেখা হয়েছে</span>'}
+          <button class="btn-del" onclick="deleteOrder('${o.id}')">🗑 মুছুন</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function markSeen(id) {
+    if(!_seen.includes(id)){ _seen.push(id); localStorage.setItem('km_seen_tshirt', JSON.stringify(_seen)); }
+    renderStats(); renderTab('total'); renderTab('new');
+  }
+  function deleteOrder(id) {
+    if(!confirm('এই অর্ডারটি মুছে ফেলবেন?')) return;
+    _orders = _orders.filter(o=>o.id!==id);
+    _seen   = _seen.filter(s=>s!==id);
+    localStorage.setItem('km_orders_tshirt', JSON.stringify(_orders));
+    localStorage.setItem('km_seen_tshirt',   JSON.stringify(_seen));
+    renderStats(); renderTab('total'); renderTab('new');
+  }
+  function generateReport() {
+    const from = document.getElementById('reportFrom').value;
+    const to   = document.getElementById('reportTo').value;
+    if(!from||!to){ alert('অনুগ্রহ করে শুরু ও শেষ তারিখ সিলেক্ট করুন।'); return; }
+    const fd = new Date(from); fd.setHours(0,0,0,0);
+    const td = new Date(to);   td.setHours(23,59,59,999);
+    const filtered = _orders.filter(o=>{ const d=new Date(o.rawDate||o.date); return d>=fd&&d<=td; });
+    renderOrders('reportContainer', filtered);
+  }
+
+  // Hook into order submission to save locally
+  window.addEventListener('load', function(){
+    const origFn = window.submitOrder;
+    window.submitOrder = function() {
+      const name     = document.getElementById('custName').value.trim();
+      const phone    = document.getElementById('custPhone').value.trim();
+      const address  = document.getElementById('custAddress').value.trim();
+      const district = document.getElementById('custDistrict').value.trim();
+      const bkash    = (document.getElementById('bkashSender')||{}).value||'';
+      const payEls   = document.querySelectorAll('.radio-option.active .radio-text strong');
+      const payTxt   = payEls.length ? payEls[0].textContent : '—';
+      const sz       = selectedProduct ? (selectedSize[selectedProduct.cardId]||'—') : '—';
+
+      if(selectedProduct && name && phone) {
+        const orderObj = {
+          id:             Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+          product:        selectedProduct.name+' ('+selectedProduct.price+')',
+          customer_name:  name,
+          phone:          phone,
+          address:        address,
+          district:       district,
+          payment_method: payTxt,
+          bkash_number:   bkash||'প্রযোজ্য নয়',
+          size:           sz,
+          date:           new Date().toLocaleString('bn-BD'),
+          rawDate:        new Date().toISOString()
+        };
+        _saveOrder(orderObj);
+      }
+      origFn();
+    };
+  });
+</script>
+</body>
+</html>
